@@ -1,0 +1,21 @@
+# Neural Network Basics Requirements
+
+# Core numerical computing
+numpy>=1.21.0
+
+# Visualization
+matplotlib>=3.5.0
+
+# Optional: For better plots
+seaborn>=0.12.0
+
+# Optional: Progress bars
+tqdm>=4.65.0
+
+# Optional: Jupyter notebooks
+jupyter>=1.0.0
+ipython>=8.14.0
+
+# Note: This implementation uses only NumPy to demonstrate
+# neural networks from first principles. No deep learning
+# frameworks (PyTorch/TensorFlow) are required.

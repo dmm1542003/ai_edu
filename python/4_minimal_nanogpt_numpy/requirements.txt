@@ -1,0 +1,17 @@
+# Pure NumPy Implementation Requirements
+# This implementation uses only NumPy for educational purposes
+
+# Core dependency
+numpy>=1.21.0
+
+# Optional: For visualization
+matplotlib>=3.5.0
+
+# Optional: For progress tracking
+tqdm>=4.65.0
+
+# Development tools
+jupyter>=1.0.0
+
+# Note: This implementation intentionally avoids PyTorch/TensorFlow
+# to demonstrate transformer architecture with pure NumPy operations

@@ -1,0 +1,18 @@
+# PyTorch Transformer Language Model Requirements
+
+# Core dependencies
+torch>=2.0.0
+numpy>=1.21.0
+
+# Training and visualization
+matplotlib>=3.5.0
+
+# Optional: For better progress bars
+tqdm>=4.65.0
+
+# Optional: For REST API integration
+# flask>=2.3.0
+
+# Optional: For advanced tokenization (not used in basic version)
+# tokenizers>=0.13.0
+# sentencepiece>=0.1.99

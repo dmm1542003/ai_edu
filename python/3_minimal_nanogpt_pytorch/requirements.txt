@@ -1,0 +1,17 @@
+# Minimal nanoGPT PyTorch Requirements
+
+# Core dependencies
+torch>=2.0.0
+numpy>=1.21.0
+
+# Training utilities
+tqdm>=4.65.0
+
+# Visualization
+matplotlib>=3.5.0
+
+# Optional: For better text processing
+# regex>=2023.6.3
+
+# Optional: For dataset loading
+# datasets>=2.13.0
