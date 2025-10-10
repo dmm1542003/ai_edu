@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Browser Transformer Demo</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🤖 Browser Transformer Demo</h1>
+            <p>Train and run a transformer language model entirely in your browser!</p>
+        </header>
+
+        <div class="grid">
+            <!-- Configuration Panel -->
+            <section class="panel">
+                <h2>⚙️ Model Configuration</h2>
+
+                <div class="config-group">
+                    <label>Model Size:</label>
+                    <select id="modelSize">
+                        <option value="nano" selected>Nano (2 layers, 64 dim) - Fast</option>
+                        <option value="tiny">Tiny (2 layers, 128 dim)</option>
+                        <option value="small">Small (4 layers, 256 dim) - Slow</option>
+                    </select>
+                </div>
+
+                <div class="config-group">
+                    <label>Vocab Size:</label>
+                    <input type="number" id="vocabSize" value="256" min="50" max="1000">
+                </div>
+
+                <div class="config-group">
+                    <label>Max Sequence Length:</label>
+                    <input type="number" id="maxSeqLen" value="128" min="32" max="512">
+                </div>
+
+                <button id="createModel" class="btn btn-primary">Create Model</button>
+
+                <div id="modelInfo" class="info-box"></div>
+            </section>
+
+            <!-- Training Panel -->
+            <section class="panel">
+                <h2>🎓 Training</h2>
+
+                <div class="config-group">
+                    <label>Training Text:</label>
+                    <textarea id="trainingText" rows="8" placeholder="Enter text to train on...">To be, or not to be, that is the question:
+Whether 'tis nobler in the mind to suffer
+The slings and arrows of outrageous fortune,
+Or to take arms against a sea of troubles
+And by opposing end them.</textarea>
+                </div>
+
+                <div class="config-group">
+                    <label>Learning Rate:</label>
+                    <input type="number" id="learningRate" value="0.001" step="0.0001" min="0.0001" max="0.1">
+                </div>
+
+                <div class="config-group">
+                    <label>Epochs:</label>
+                    <input type="number" id="epochs" value="100" min="1" max="1000">
+                </div>
+
+                <button id="trainModel" class="btn btn-primary">Start Training</button>
+                <button id="stopTraining" class="btn btn-secondary" disabled>Stop Training</button>
+
+                <div id="trainingStatus" class="status-box"></div>
+
+                <canvas id="lossChart" width="400" height="200"></canvas>
+            </section>
+
+            <!-- Generation Panel -->
+            <section class="panel">
+                <h2>✨ Text Generation</h2>
+
+                <div class="config-group">
+                    <label>Prompt:</label>
+                    <input type="text" id="prompt" value="To be" placeholder="Enter prompt...">
+                </div>
+
+                <div class="config-group">
+                    <label>Max Length:</label>
+                    <input type="number" id="maxLength" value="50" min="10" max="200">
+                </div>
+
+                <div class="config-group">
+                    <label>Temperature:</label>
+                    <input type="range" id="temperature" min="0.1" max="2.0" step="0.1" value="1.0">
+                    <span id="tempValue">1.0</span>
+                </div>
+
+                <div class="config-group">
+                    <label>Top-k:</label>
+                    <input type="number" id="topK" value="50" min="1" max="100">
+                </div>
+
+                <div class="config-group">
+                    <label>Top-p:</label>
+                    <input type="range" id="topP" min="0.1" max="1.0" step="0.05" value="0.9">
+                    <span id="topPValue">0.9</span>
+                </div>
+
+                <button id="generateText" class="btn btn-primary">Generate</button>
+
+                <div id="generatedText" class="output-box"></div>
+            </section>
+
+            <!-- Visualization Panel -->
+            <section class="panel">
+                <h2>👁️ Attention Visualization</h2>
+
+                <div class="config-group">
+                    <label>Layer:</label>
+                    <select id="layerSelect">
+                        <option value="0">Layer 0</option>
+                        <option value="1">Layer 1</option>
+                    </select>
+                </div>
+
+                <button id="visualizeAttention" class="btn btn-primary">Show Attention</button>
+
+                <canvas id="attentionCanvas" width="400" height="400"></canvas>
+
+                <div id="attentionInfo" class="info-box"></div>
+            </section>
+        </div>
+
+        <footer>
+            <p>Built with pure TypeScript - No TensorFlow.js, no dependencies!</p>
+            <p>Part of the Educational LLM Implementations project</p>
+        </footer>
+    </div>
+
+    <script type="module" src="app.js"></script>
+</body>
+</html>
